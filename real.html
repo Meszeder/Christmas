@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+            <style></style>
+        </head>
+        <body>
+            
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Christmas Wish (Dosis Font)</title>
+    
+    <style>
+        /* 1. Import Font: ใช้ฟอนต์ Dosis ที่อ่านง่ายและน่ารัก */
+        @import url('https://fonts.googleapis.com/css2?family=Dosis:wght@400;700;800&display=swap');
+        
+        body {
+            /* ใช้ฟอนต์ Dosis */
+            font-family: 'Dosis', sans-serif;
+            font-weight: 700; 
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            
+            /* Background: เกล็ดหิมะสีน้ำเงินเข้ม */
+            background-color: #002244;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 20 20"><path fill="%23ffffff" fill-opacity="0.1" d="M10 0L8.1 4.7 3.3 5.4 7 8.8 6.1 14 10 11.4 13.9 14 13 8.8 16.7 5.4 11.9 4.7z"/></svg>');
+            background-repeat: repeat;
+            animation: snowfall 15s linear infinite;
+        }
+
+        /* Keyframes สำหรับแอนิเมชันเกล็ดหิมะเคลื่อนไหว */
+        @keyframes snowfall {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: 100px 100px;
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95); /* กล่องขาวกึ่งโปร่งใส */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border: 7px double #c8102e; /* ขอบคู่สีแดง */
+            
+            /* แอนิเมชันสั่นเบาๆ */
+            animation: subtle-shake 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes subtle-shake {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-5px); }
+        }
+
+        h1 {
+            color: #00843d;
+            margin-bottom: 25px;
+            font-size: 3em;
+            text-shadow: 3px 3px #c8102e; /* เงาสีแดง */
+            font-weight: 800; /* Dosis หนาพิเศษสำหรับหัวข้อ */
+        }
+
+        #wish-display {
+            font-size: 1.7em; /* ขยายขนาดให้อ่านง่ายขึ้น */
+            color: #333;
+            min-height: 70px; 
+            margin-bottom: 35px;
+            padding: 10px;
+            border-bottom: 2px dashed #00843d;
+            font-weight: 700;
+        }
+
+        #wish-button {
+            background-color: #c8102e;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.3em; 
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px #8c0a1f; 
+            font-weight: 700;
+        }
+
+        #wish-button:hover {
+            background-color: #ff4d4d;
+            box-shadow: 0 8px #8c0a1f; 
+        }
+
+        #wish-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px #8c0a1f;
+        }
+    </style>
+
+
+    <div class="container">
+        <h1>✨ Your Christmas Wish ✨</h1>
+        <p id="wish-display">Hope your holidays sparkle with joy and laughter!</p>
+        <button id="wish-button">Get Random Wish</button>
+    </div>
+
+    <script>
+        // Array of Christmas wishes
+        const christmasWishes = [
+            "May your days be merry and bright, and your socks full of treats!",
+            "Wishing you peace, joy, and all the best this holiday season.",
+            "May the magic of Christmas fill your heart and home.",
+            "Hope your holidays sparkle with joy and laughter!",
+            "Wishing you a cozy and warm Christmas filled with love.",
+            "May your Christmas be wrapped in happiness and tied with love.",
+            "Sending you cheer and light for a wonderful holiday season.",
+            "Wishing you a joyful Christmas and a Happy New Year!",
+            "May your presents be plenty and your troubles be few.",
+            "Hope you have a Christmas filled with good food and great company!",
+            "May Santa bring you everything you wished for!",
+            "Have a Holly Jolly Christmas!",
+            "Wishing you wonderful memories this Christmas season."
+        ];
+
+        // Function to get a random wish
+        function getRandomWish() {
+            const randomIndex = Math.floor(Math.random() * christmasWishes.length);
+            return christmasWishes[randomIndex];
+        }
+
+        // Get the button and the display element from the HTML
+        const wishButton = document.getElementById('wish-button');
+        const wishDisplay = document.getElementById('wish-display');
+
+        // Add an event listener to the button
+        wishButton.addEventListener('click', () => {
+            const wish = getRandomWish();
+            wishDisplay.textContent = wish;
+        });
+    </script>
+
+
+            <script></script>
+        
+    
+</body>
